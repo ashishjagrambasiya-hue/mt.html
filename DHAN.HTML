@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dhan — त्वरित और प्रीमियम ऋण पोर्टल</title>
+  <meta name="description" content="Dhan के साथ तत्काल व्यक्तिगत ऋण प्राप्त करें। हमारी त्वरित, सुरक्षित और कागज रहित प्रक्रिया के साथ अपनी वित्तीय यात्रा शुरू करें। अब ऑनलाइन आवेदन करें।" />
+  <meta name="keywords" content="त्वरित ऋण, व्यक्तिगत ऋण, ऑनलाइन ऋण, ऋण आवेदन, भारत में ऋण, कम CIBIL स्कोर ऋण, Dhan, EMI कैलकुलेटर" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --brand: #0f62fe;
+      --brand-2: #4589ff;
+      --ink: #171717;
+      --background: #f4f7ff;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --logo-color: #2563eb;
+    }
+    body {
+      font-family: 'Inter', 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--ink);
+    }
+    .container {
+      max-width: 1200px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.25rem;
+      border-radius: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 8px 24px rgba(15, 98, 254, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 98, 254, 0.35);
+    }
+    .button-outline {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .button-outline:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.1);
+    }
+    .card {
+      border-radius: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 40px rgba(15, 98, 254, 0.08);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--brand);
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+    }
+    .tick::before {
+      content: "✔";
+      margin-right: 0.5rem;
+      color: var(--brand);
+    }
+    .shadow-soft {
+      box-shadow: 0 15px 30px rgba(15, 98, 254, 0.18);
+    }
+    .stick-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+    }
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.22, 0.6, 0.2, 1);
+    }
+    .carousel-track img {
+      min-width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: none;
+    }
+    .input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 1rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .input:focus {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 6px rgba(15, 98, 254, 0.12);
+    }
+    .error-text {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-top: 0.35rem;
+      display: none;
+    }
+    .invalid {
+      border-color: #f87171 !important;
+      box-shadow: 0 0 0 6px rgba(248, 113, 113, 0.12);
+    }
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 70;
+      padding: 12px 14px;
+      border-radius: 0.75rem;
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .toast.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast.success {
+      background: #eef2ff;
+      color: #1e40af;
+      border: 1px solid #c7d2fe;
+    }
+    .toast.error {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .marquee {
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      animation: marquee-scroll 18s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track:hover {
+        animation-play-state: paused;
+    }
+    .marquee-track div {
+      min-width: 100%;
+    }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .accordion-header {
+      cursor: pointer;
+      user-select: none;
+    }
+    .accordion-header svg {
+      transform: rotate(0deg);
+      transition: transform 0.3s ease;
+    }
+    .accordion-header.खुला svg {
+      transform: rotate(45deg);
+    }
+    .sr-only:not(:focus) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+    }
+  </style>
+</head>
+<body class="selection:bg-indigo-200/60">
+
+  <div id="toast" class="toast"></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:p-2 focus:bg-white focus:rounded-lg">सामग्री पर जाएं</a>
+
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200">
+    <div class="container mx-auto px-4 py-3 flex items-center gap-4">
+      <a href="#" class="flex items-center gap-2" aria-label="Dhan होम">
+        <div class="h-10 w-10 rounded-xl bg-[--logo-color] grid place-content-center text-white font-black shadow-soft">D</div>
+        <span class="font-extrabold text-lg">Dhan</span>
+      </a>
+      <nav class="ml-auto hidden md:flex items-center gap-6 text-sm" aria-label="मुख्य">
+        <a href="#कैसे" class="hover:text-indigo-700 transition">यह कैसे काम करता है</a>
+        <a href="#ईएमआई" class="hover:text-indigo-700 transition">EMI कैलकुलेटर</a>
+        <a href="#आवेदन-करें" class="hover:text-indigo-700 transition">आवेदन करें</a>
+        <a href="#सफलता-की-कहानियाँ" class="hover:text-indigo-700 transition">सफलता की कहानियाँ</a>
+      </nav>
+      <a href="#आवेदन-करें" class="button text-sm">अभी आवेदन करें</a>
+    </div>
+  </header>
+
+  <section class="relative overflow-hidden py-20 bg-gradient-to-br from-blue-50 to-white">
+    <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in">
+        <span class="chip mb-4">कम CIBIL स्कोर पर भी आवेदन करें</span>
+        <h1 class="text-5xl md:text-6xl font-extrabold leading-tight bg-gradient-to-r from-blue-800 to-blue-500 bg-clip-text text-transparent">आपके सपने, हमारा साथ</h1>
+        <p class="mt-6 text-slate-600 text-lg leading-relaxed">त्वरित, सुरक्षित और पारदर्शी ऋण आवेदन प्रक्रिया के साथ अपनी वित्तीय यात्रा शुरू करें।</p>
+        <ul class="mt-6 grid grid-cols-2 gap-2 text-sm text-slate-700">
+          <li class="tick">कागज रहित प्रक्रिया</li>
+          <li class="tick">24×7 आवेदन</li>
+          <li class="tick">WhatsApp सहायता</li>
+          <li class="tick">डेटा गोपनीय</li>
+        </ul>
+        <div class="mt-10 flex gap-4">
+          <a href="#आवेदन-करें" class="button text-lg">अभी आवेदन करें</a>
+          <a href="#ईएमआई" class="button-outline rounded-xl px-6 py-3 font-semibold">EMI की गणना करें</a>
+        </div>
+      </div>
+      <div class="carousel-container card fade-in" id="carousel" role="region" aria-label="हाइलाइट्स">
+        <div class="carousel-track" id="hero-track" aria-live="polite">
+          <img src="https://i.ibb.co/6B3Gf9Z/loan1.jpg" alt="एक आत्मविश्वास से भरी भारतीय महिला एक टैबलेट पर ऋण के लिए आवेदन कर रही है" aria-label="स्लाइड 1 of 4, एक आत्मविश्वास से भरी भारतीय महिला एक टैबलेट पर ऋण के लिए आवेदन कर रही है">
+          <img src="https://i.ibb.co/3dH0KXc/loan2.jpg" alt="सुरक्षित ऋण प्रक्रिया का चित्रण" aria-label="स्लाइड 2 of 4, सुरक्षित प्रक्रिया">
+          <img src="https://i.ibb.co/5kD8vT1/loan3.jpg" alt="WhatsApp पर ग्राहक सहायता का चित्रण" aria-label="स्लाइड 3 of 4, WhatsApp पर सहायता">
+          <img src="https://i.ibb.co/kBq3y5F/loan4.jpg" alt="ग्राहक और एजेंट के बीच विश्वास का प्रतीक हाथ मिलाना" aria-label="स्लाइड 4 of 4, विश्वसनीय भागीदार">
+        </div>
+        <div class="absolute inset-x-0 bottom-3 flex justify-center gap-2" role="group" aria-label="कैरोसेल नेविगेशन">
+          <button class="w-2.5 h-2.5 rounded-full bg-white/80" aria-label="स्लाइड 1 पर जाएं" aria-controls="hero-track" aria-current="true"></button>
+          <button class="w-2.5 h-2.5 rounded-full bg-white/50" aria-label="स्लाइड 2 पर जाएं" aria-controls="hero-track"></button>
+          <button class="w-2.5 h-2.5 rounded-full bg-white/50" aria-label="स्लाइड 3 पर जाएं" aria-controls="hero-track"></button>
+          <button class="w-2.5 h-2.5 rounded-full bg-white/50" aria-label="स्लाइड 4 पर जाएं" aria-controls="hero-track"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <section id="कैसे" class="container mx-auto px-4 py-20">
+      <h2 class="text-4xl font-extrabold mb-10 text-center">यह कैसे काम करता है</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card p-8 fade-in flex flex-col items-center text-center">
+          <div class="h-16 w-16 rounded-full bg-blue-100 grid place-content-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c-3.866 0-7 3.134-7 7s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zM21 16a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <div class="text-indigo-600 font-bold text-lg">1) अनुमान लगाएं</div>
+          <p class="mt-3 text-slate-600">अपनी मासिक EMI की जांच के लिए EMI कैलकुलेटर का उपयोग करें।</p>
+        </div>
+        <div class="card p-8 fade-in flex flex-col items-center text-center">
+          <div class="h-16 w-16 rounded-full bg-blue-100 grid place-content-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h1m4 0h1m-7 4h1m4 0h1M3 6h18a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <div class="text-indigo-600 font-bold text-lg">2) भुगतान करें और विवरण सबमिट करें</div>
+          <p class="mt-3 text-slate-600">Razorpay के माध्यम से ₹199 का शुल्क देकर अपनी आवेदन प्रक्रिया शुरू करें और विवरण सुरक्षित रूप से सबमिट करें।</p>
+        </div>
+        <div class="card p-8 fade-in flex flex-col items-center text-center">
+          <div class="h-16 w-16 rounded-full bg-blue-100 grid place-content-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="text-indigo-600 font-bold text-lg">3) विकल्प प्राप्त करें</div>
+          <p class="mt-3 text-slate-600">प्रमाणित NBFC ऐप लिंक और अगले चरण प्राप्त करें।</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ईएमआई" class="container mx-auto px-4 py-20">
+      <h2 class="text-4xl font-extrabold mb-10 text-center">EMI कैलकुलेटर</h2>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="card p-6 fade-in">
+          <form id="emi-form" class="space-y-4" novalidate>
+            <div>
+              <label for="amount" class="block text-sm font-medium mb-1">ऋण राशि (₹)</label>
+              <input id="amount" type="number" min="1000" step="100" class="input" required aria-describedby="error-amount" />
+              <div class="error-text" id="error-amount">कृपया कम से कम ₹1,000 दर्ज करें।</div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="rate" class="block text-sm font-medium mb-1">वार्षिक ब्याज दर (%)</label>
+                <input id="rate" type="number" min="0" step="0.1" class="input" required aria-describedby="error-rate" />
+                <div class="error-text" id="error-rate">दर नकारात्मक नहीं हो सकती।</div>
+              </div>
+              <div>
+                <label for="months" class="block text-sm font-medium mb-1">अवधि (महीने)</label>
+                <input id="months" type="number" min="1" max="120" step="1" class="input" required aria-describedby="error-months" />
+                <div class="error-text" id="error-months">1 और 120 महीनों के बीच।</div>
+              </div>
+            </div>
+            <button type="submit" class="button w-full" id="calculate-button">EMI की गणना करें</button>
+          </form>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-sm fade-in" aria-live="polite">
+          <div class="bg-blue-50 rounded-xl p-5 flex flex-col justify-center"><div>मासिक EMI</div><div id="emi-output" class="text-2xl font-bold">—</div></div>
+          <div class="bg-blue-50 rounded-xl p-5 flex flex-col justify-center"><div>कुल ब्याज</div><div id="interest-output" class="text-2xl font-bold">—</div></div>
+          <div class="bg-blue-50 rounded-xl p-5 flex flex-col justify-center"><div>कुल भुगतान</div><div id="total-output" class="text-2xl font-bold">—</div></div>
+          <div class="bg-blue-50 rounded-xl p-5 flex flex-col justify-center"><div>प्रभावी वार्षिक दर (EAR)</div><div id="apr-output" class="text-2xl font-bold">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="आवेदन-करें" class="container mx-auto px-4 py-20">
+      <h2 class="text-4xl font-extrabold mb-10 text-center">अभी आवेदन करें</h2>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="card p-8 fade-in">
+          <h3 class="text-xl font-bold mb-4">चरण 1: अपना विवरण सबमिट करें</h3>
+          <p class="text-slate-700">राशि: <b>₹199</b></p>
+          <p class="mt-2 text-sm text-slate-500">
+            यह एक गैर-वापसी योग्य प्रसंस्करण शुल्क है जो हमारी 'प्रीमियम परामर्श और ऋणदाता मिलान' सेवा के लिए है। यह आपको <b>RBI-पंजीकृत NBFCs</b> से जोड़ता है जो कम CIBIL स्कोर वाले ग्राहकों को ऋण प्रदान करने में विशेषज्ञ हैं।
+          </p>
+          <ul class="mt-4 list-disc list-inside text-sm text-slate-600">
+            <li>आपका आवेदन हमारे प्रमाणित NBFC भागीदारों को प्राथमिकता से भेजा जाएगा।</li>
+            <li>आपको ऋण विशेषज्ञों से प्रीमियम परामर्श मिलेगा।</li>
+            <li>हमारी टीम आपके आवेदन की समीक्षा करेगी और आपको सही ऋण विकल्प सुझाएगी।</li>
+          </ul>
+          <p class="text-xs text-slate-500 mt-3">आपका भुगतान Razorpay द्वारा सुरक्षित और एन्क्रिप्टेड है।</p>
+        </div>
+        <div class="card p-8 fade-in">
+          <h3 class="text-xl font-bold mb-4">चरण 2: भुगतान करें और आवेदन पूरा करें</h3>
+          <form id="application-form" class="space-y-4" novalidate>
+            <div>
+              <label for="full-name" class="sr-only">पूरा नाम</label>
+              <input type="text" id="full-name" placeholder="पूरा नाम" class="input" required aria-label="पूरा नाम" aria-describedby="error-name" />
+              <div class="error-text" id="error-name">कृपया अपना पूरा नाम दर्ज करें।</div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="phone-number" class="sr-only">फ़ोन नंबर</label>
+                <input type="tel" id="phone-number" placeholder="फ़ोन (10 अंक)" pattern="[0-9]{10}" class="input" required aria-label="फ़ोन नंबर (10 अंक)" aria-describedby="error-phone" />
+                <div class="error-text" id="error-phone">10-अंकों का नंबर दर्ज करें।</div>
+              </div>
+              <div>
+                <label for="dob" class="sr-only">जन्म तिथि</label>
+                <input type="date" id="dob" placeholder="जन्म तिथि" class="input" required aria-label="जन्म तिथि" aria-describedby="error-dob" max="" />
+                <div class="error-text" id="error-dob">आपकी आयु 18 वर्ष से अधिक होनी चाहिए।</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="state-select" class="sr-only">राज्य</label>
+                <select id="state-select" class="input" required aria-label="राज्य चुनें" aria-describedby="error-state">
+                  <option value="">राज्य चुनें...</option>
+                </select>
+                <div class="error-text" id="error-state">कृपया राज्य चुनें।</div>
+              </div>
+              <div>
+                 <label for="city-select" class="sr-only">शहर</label>
+                 <select id="city-select" class="input" required aria-label="शहर चुनें" aria-describedby="error-city" disabled>
+                   <option value="">शहर चुनें...</option>
+                 </select>
+                 <div class="error-text" id="error-city">कृपया शहर चुनें।</div>
+              </div>
+            </div>
+            <div>
+              <label for="loan-type" class="sr-only">ऋण का प्रकार चुनें</label>
+              <select id="loan-type" class="input" required aria-label="ऋण का प्रकार चुनें" aria-describedby="error-type">
+                <option value="">ऋण का प्रकार चुनें…</option>
+                <option>व्यक्तिगत</option>
+                <option>व्यापार</option>
+                <option>शिक्षा</option>
+                <option>वाहन</option>
+              </select>
+              <div class="error-text" id="error-type">कृपया ऋण का प्रकार चुनें।</div>
+            </div>
+            <div>
+              <label for="document" class="block text-sm font-medium mb-1">दस्तावेज़ अपलोड करें (वैकल्पिक)</label>
+              <input type="file" id="document" accept="image/*,application/pdf" class="input" aria-label="दस्तावेज़ अपलोड करें (वैकल्पिक, अधिकतम 5MB)" />
+              <div class="text-xs text-slate-500 mt-1" id="file-info">PAN/आधार या सहायक दस्तावेज़ अपलोड करें। फ़ाइल का आकार 5MB से कम होना चाहिए।</div>
+              <img id="preview" alt="अपलोड किए गए दस्तावेज़ का पूर्वावलोकन" class="mt-3 rounded-lg hidden max-h-40" />
+            </div>
+            <label class="flex items-center gap-2 text-sm">
+              <input id="consent-checkbox" type="checkbox" class="h-4 w-4 rounded border-slate-300" required>
+              मैं <a href="#शर्तें-और-गोपनीयता" class="underline">शर्तों और गोपनीयता</a> से सहमत हूं।
+            </label>
+            <button type="submit" class="button w-full" id="submit-button">भुगतान करें और सबमिट करें</button>
+            <div id="form-message" class="text-sm text-green-700 hidden">सबमिट हो गया! हम जल्द ही आपसे संपर्क करेंगे।</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="सफलता-की-कहानियाँ" class="py-20 bg-blue-50/60">
+      <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-extrabold mb-8 text-center">हमारे ग्राहक, हमारी सफलता</h2>
+        <div class="card p-4 glass">
+          <div class="marquee" role="group" aria-label="ग्राहक सफलता की कहानियाँ">
+            <div class="marquee-track" id="marquee-track">
+              <div class="text-sm p-4 text-center">
+                  "Dhan के माध्यम से एक व्यक्तिगत ऋण प्राप्त करना इतना आसान था। आवेदन प्रक्रिया बहुत सीधी थी, और मुझे अपने व्यवसाय के लिए आवश्यक धन कुछ ही दिनों में मिल गया।" <br/>- राहुल एस.
+              </div>
+              <div class="text-sm p-4 text-center">
+                  "मुझे तत्काल चिकित्सा आपातकाल के लिए ऋण की आवश्यकता थी। Dhan ने मुझे बिना किसी परेशानी के सही ऋणदाता ढूंढने में मदद की।" <br/>- प्रिया के.
+              </div>
+              <div class="text-sm p-4 text-center">
+                  "मैं बहुत प्रभावित हूं कि वे कितना त्वरित जवाब देते हैं। WhatsApp सहायता टीम बहुत मददगार थी और मेरे सभी सवालों का जवाब दिया।" <br/>- अमर पी.
+              </div>
+              <div class="text-sm p-4 text-center">
+                  "कागजी कार्रवाई की कोई परेशानी नहीं! पूरी प्रक्रिया डिजिटल थी और मैंने आसानी से अपना ऋण प्राप्त कर लिया।" <br/>- साक्षी आर.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="container mx-auto px-4 py-20">
+      <h2 class="text-4xl font-extrabold mb-8 text-center">अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="card accordion-header p-6">
+          <div class="flex justify-between items-center font-bold">
+            क्या Dhan सीधे ऋण प्रदान करता है?
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </div>
+          <div class="accordion-content mt-4 text-slate-600 hidden">
+            नहीं, Dhan एक प्रत्यक्ष ऋणदाता नहीं है। हम केवल एक प्लेटफॉर्म प्रदान करते हैं जो आपको RBI-पंजीकृत NBFC (गैर-बैंकिंग वित्तीय कंपनी) ऋणदाताओं से जोड़ता है।
+          </div>
+        </div>
+        <div class="card accordion-header p-6">
+          <div class="flex justify-between items-center font-bold">
+            ₹199 का शुल्क क्यों है?
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </div>
+          <div class="accordion-content mt-4 text-slate-600 hidden">
+            यह ₹199 का शुल्क हमारी 'प्रीमियम परामर्श और ऋणदाता मिलान' सेवा के लिए है, जो आपको कम CIBIL स्कोर वाले ग्राहकों को ऋण प्रदान करने वाले विशेष NBFCs से जोड़ती है।
+          </div>
+        </div>
+        <div class="card accordion-header p-6">
+          <div class="flex justify-between items-center font-bold">
+            क्या मेरा डेटा सुरक्षित है?
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </div>
+          <div class="accordion-content mt-4 text-slate-600 hidden">
+            हाँ, हम आपके डेटा को अत्यंत सावधानी के साथ संभालते हैं। आपका डेटा केवल आपकी सहमति से सत्यापित NBFC ऋणदाताओं के साथ साझा किया जाएगा ताकि आपके ऋण आवेदन को संसाधित किया जा सके। हमारे सभी डेटा ट्रांसमिशन HTTPS के माध्यम से एन्क्रिप्टेड हैं।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="शर्तें-और-गोपनीयता" class="container mx-auto px-4 py-20">
+      <div class="card p-8">
+        <h2 class="text-3xl font-extrabold mb-6">महत्वपूर्ण जानकारी: सेवा की शर्तें और गोपनीयता</h2>
+        <h3 class="text-xl font-bold mt-6 mb-2">सेवा की शर्तें</h3>
+        <ul class="list-disc ml-6 text-slate-600 space-y-2">
+          <li><strong>पात्रता:</strong> आवेदकों की आयु कम से कम 18 वर्ष होनी चाहिए और वे भारतीय नागरिक होने चाहिए। उनके पास एक वैध PAN कार्ड, आधार कार्ड (पते के प्रमाण के रूप में), और एक सक्रिय बैंक खाता होना चाहिए।</li>
+          <li>Dhan एक प्रत्यक्ष ऋणदाता नहीं है। हम केवल एक प्लेटफॉर्म प्रदान करते हैं जो आपको RBI-पंजीकृत NBFC (गैर-बैंकिंग वित्तीय कंपनी) ऋणदाताओं से जोड़ता है।</li>
+          <li><strong>सेवा शुल्क:</strong> ₹199 का शुल्क एक गैर-वापसी योग्य सेवा शुल्क है जो हमारे मंच के उपयोग, ऋणदाता मिलान और प्रीमियम परामर्श के लिए लिया जाता है।</li>
+          <li><strong>धनवापसी नीति:</strong> केवल किसी भी डुप्लिकेट भुगतान (गलती से दो बार किया गया भुगतान) को 7-10 कार्य दिवसों के भीतर वापस कर दिया जाएगा। सेवा शुल्क वापस नहीं किया जाएगा।</li>
+          <li>ऋण की मंजूरी पूरी तरह से ऋणदाता के विवेक पर निर्भर करती है। हम ऋण की मंजूरी की कोई गारंटी नहीं देते हैं।</li>
+          <li>हमारा उद्देश्य आपको सर्वोत्तम संभव ऋण विकल्प प्रदान करने में मदद करना है, लेकिन अंतिम निर्णय हमेशा ऋणदाता के पास होता है।</li>
+        </ul>
+        <h3 class="text-xl font-bold mt-6 mb-2">गोपनीयता और डेटा उपयोग</h3>
+        <ul class="list-disc ml-6 text-slate-600 space-y-2">
+          <li><strong>डेटा सुरक्षा:</strong> हम आपके द्वारा प्रदान किए गए व्यक्तिगत और दस्तावेज़ी डेटा को अत्यंत सावधानी के साथ संभालते हैं। आपकी गोपनीयता हमारी प्राथमिकता है।</li>
+          <li>आपका डेटा (नाम, फोन नंबर, जन्म तिथि, शहर, ऋण का प्रकार) केवल आपकी सहमति से सत्यापित NBFC ऋणदाताओं के साथ साझा किया जाएगा ताकि आपके ऋण आवेदन को संसाधित किया जा सके।</li>
+          <li>हम आपके डेटा को किसी भी तीसरे पक्ष के साथ व्यावसायिक उद्देश्यों के लिए साझा नहीं करते हैं।</li>
+          <li>हमारे सभी डेटा ट्रांसमिशन HTTPS के माध्यम से एन्क्रिप्टेड हैं, जो आपके डेटा को सुरक्षित रखता है।</li>
+          <li>हमारे पास एक सख्त डेटा सुरक्षा प्रोटोकॉल है, और हम आपके डेटा को भारतीय कानूनों के अनुसार सुरक्षित रखते हैं।</li>
+        </ul>
+        <h3 class="text-xl font-bold mt-6 mb-2">शिकायत निवारण</h3>
+        <p class="text-slate-600">
+          किसी भी प्रश्न या शिकायत के लिए, कृपया हमसे संपर्क करें: <br>
+          <b>ईमेल:</b> support@dhan.co <br>
+          <b>फोन:</b> +91-9999-999999 <br>
+          <b>पता:</b> 123, धन मार्ग, वित्तीय केंद्र, नई दिल्ली, भारत - 110001 </p>
+      </div>
+    </section>
+  </main>
+
+  <a id="stick-wa" href="#" target="_blank" class="stick-wa button" aria-label="WhatsApp पर चैट करें">WhatsApp</a>
+
+  <footer class="bg-slate-800 text-white py-10">
+    <div class="container mx-auto px-4 text-center">
+      <div class="flex justify-center items-center gap-2 mb-4">
+        <div class="h-8 w-8 rounded-lg bg-[--logo-color] grid place-content-center text-white font-black">D</div>
+        <span class="font-extrabold text-lg">Dhan</span>
+      </div>
+      <p class="text-sm text-slate-400">© 2025 Dhan. सभी अधिकार सुरक्षित।</p>
+      <div class="flex justify-center gap-4 mt-4 text-sm">
+        <a href="#शर्तें-और-गोपनीयता" class="hover:underline">सेवा की शर्तें</a>
+        <a href="#शर्तें-और-गोपनीयता" class="hover:underline">गोपनीयता नीति</a>
+        <a href="#faq" class="hover:underline">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const $ = (id) => document.getElementById(id);
+      const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    
+      const WHATSAPP_NUMBER = '919999999999'; // <-- Replace with your real WhatsApp number
+      $('stick-wa').href = `https://wa.me/${WHATSAPP_NUMBER}`;
+      
+      $('dob').max = new Date().toISOString().split("T")[0];
+    
+      const statesAndCities = {
+        "Andhra Pradesh": ["Adoni", "Amaravati", "Anantapur", "Bhimavaram", "Chittoor", "Eluru", "Guntur", "Kadapa", "Kakinada", "Kurnool", "Machilipatnam", "Nandyal", "Nellore", "Ongole", "Proddatur", "Rajahmundry", "Srikakulam", "Tirupati", "Vijayawada", "Visakhapatnam", "Vizianagaram"],
+        "Arunachal Pradesh": ["Itanagar", "Tawang", "Naharlagun", "Pasighat", "Bomdila", "Ziro", "Aalo"],
+        "Assam": ["Guwahati", "Dibrugarh", "Jorhat", "Silchar", "Tezpur", "Dispur", "Nagaon", "Tinsukia"],
+        "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Darbhanga", "Purnia", "Arrah", "Begusarai", "Motihari", "Buxar", "Katihar", "Siwan", "Chhapra"],
+        "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Durg", "Rajnandgaon", "Jagdalpur", "Raigarh"],
+        "Goa": ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Ponda"],
+        "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Gandhinagar", "Junagadh", "Anand", "Bharuch", "Porbandar"],
+        "Haryana": ["Faridabad", "Gurugram", "Panipat", "Ambala", "Hisar", "Rohtak", "Sonipat", "Karnal", "Panchkula", "Sirsa", "Bhiwani"],
+        "Himachal Pradesh": ["Shimla", "Manali", "Dharamshala", "Solan", "Kullu", "Mandi", "Hamirpur", "Una"],
+        "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro", "Deoghar", "Hazaribagh", "Ramgarh", "Giridih", "Dumka"],
+        "Karnataka": ["Bengaluru", "Mysuru", "Hubballi", "Mangaluru", "Belagavi", "Davanagere", "Kalaburagi", "Shivamogga", "Tumakuru", "Vijayapura", "Udupi"],
+        "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Thrissur", "Kollam", "Kannur", "Palakkad", "Alappuzha", "Kottayam"],
+        "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Rewa", "Ratlam", "Satna", "Burhanpur"],
+        "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik", "Aurangabad", "Solapur", "Kolhapur", "Latur", "Amravati", "Nanded", "Jalgaon", "Akola"],
+        "Manipur": ["Imphal", "Thoubal", "Bishnupur", "Ukhrul", "Churachandpur"],
+        "Meghalaya": ["Shillong", "Tura", "Jowai"],
+        "Mizoram": ["Aizawl", "Lunglei", "Champhai"],
+        "Nagaland": ["Kohima", "Dimapur", "Wokha", "Zunheboto"],
+        "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Berhampur", "Sambalpur", "Puri", "Balasore", "Brahmapur"],
+        "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Mohali", "Bathinda", "Hoshiarpur", "Pathankot", "Moga"],
+        "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Bikaner", "Ajmer", "Alwar", "Bhiwadi", "Sikar", "Pali"],
+        "Sikkim": ["Gangtok", "Namchi", "Geyzing", "Singtam"],
+        "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tirunelveli", "Vellore", "Erode", "Thoothukudi"],
+        "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam", "Ramagundam", "Mahabubnagar", "Siddipet"],
+        "Tripura": ["Agartala", "Udaipur", "Dharmanagar", "Kailasahar"],
+        "Uttar Pradesh": ["Lucknow", "Kanpur", "Agra", "Varanasi", "Meerut", "Prayagraj", "Bareilly", "Aligarh", "Ghaziabad", "Noida", "Firozabad", "Jhansi", "Moradabad", "Gorakhpur", "Faizabad", "Saharanpur"],
+        "Uttarakhand": ["Dehradun", "Haridwar", "Nainital", "Rishikesh", "Haldwani", "Roorkee", "Mussoorie", "Pauri", "Tehri"],
+        "West Bengal": ["Kolkata", "Asansol", "Siliguri", "Durgapur", "Malda", "Howrah", "Bardhaman", "Kharagpur", "Darjeeling"],
+        "Delhi": ["New Delhi", "Noida", "Gurgaon", "Faridabad", "Ghaziabad"],
+      };
+    
+      function showToast(message, type = 'success') {
+        const t = $('toast');
+        t.textContent = message;
+        t.className = `toast show ${type}`;
+        setTimeout(() => {
+          t.classList.remove('show');
+        }, 3000);
+      }
+    
+      function validateInput(element, validationFunction) {
+        const isValid = validationFunction(element.value.trim());
+        const errorElement = $(`error-${element.id.replace(/-/g, '')}`);
+        element.classList.toggle('invalid', !isValid);
+        if (errorElement) {
+          errorElement.style.display = isValid ? 'none' : 'block';
+        }
+        return isValid;
+      }
+      
+      const applicationForm = $('application-form');
+      const fullName = $('full-name');
+      const phoneNumber = $('phone-number');
+      const dob = $('dob');
+      const stateSelect = $('state-select');
+      const citySelect = $('city-select');
+      const loanType = $('loan-type');
+    
+      const nameValidation = (val) => val.length > 1;
+      const phoneValidation = (val) => /^\d{10}$/.test(val);
+      const selectValidation = (val) => val !== '';
+      const ageValidation = (val) => {
+        if (!val) return false;
+        const birthDate = new Date(val);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        return age >= 18;
+      };
+    
+      for (const state in statesAndCities) {
+        const option = document.createElement('option');
+        option.value = state;
+        option.textContent = state;
+        stateSelect.appendChild(option);
+      }
+    
+      stateSelect.addEventListener('change', () => {
+        const selectedState = stateSelect.value;
+        citySelect.innerHTML = '<option value="">शहर चुनें...</option>';
+        if (selectedState && statesAndCities[selectedState]) {
+          statesAndCities[selectedState].forEach(city => {
+            const option = document.createElement('option');
+            option.value = city;
+            option.textContent = city;
+            citySelect.appendChild(option);
+          });
+          citySelect.disabled = false;
+        } else {
+          citySelect.disabled = true;
+        }
+      });
+    
+      applicationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        let isFormValid = true;
+        isFormValid = validateInput(fullName, nameValidation) && isFormValid;
+        isFormValid = validateInput(phoneNumber, phoneValidation) && isFormValid;
+        isFormValid = validateInput(dob, ageValidation) && isFormValid;
+        isFormValid = validateInput(stateSelect, selectValidation) && isFormValid;
+        isFormValid = validateInput(citySelect, selectValidation) && isFormValid;
+        isFormValid = validateInput(loanType, selectValidation) && isFormValid;
+        
+        const consent = $('consent-checkbox').checked;
+        if (!consent) {
+          showToast('कृपया शर्तों और गोपनीयता को स्वीकार करें', 'error');
+          isFormValid = false;
+        }
+        
+        if (!isFormValid) {
+          showToast('कृपया सभी आवश्यक फ़ील्ड सही-सही भरें', 'error');
+          return;
+        }
+        
+        const options = {
+          key: 'rzp_test_xxxxxxxxxxxxxx', // <-- Replace with your real Key
+          amount: 19900,
+          currency: 'INR',
+          name: 'Dhan प्रसंस्करण शुल्क',
+          description: 'प्रीमियम परामर्श और ऋणदाता मिलान शुल्क',
+          handler: function (response) {
+            // This function runs on successful payment
+            showToast('भुगतान सफल: ' + response.razorpay_payment_id);
+            
+            // Prepare data to send to your server
+            const formData = {
+              name: fullName.value,
+              phone: phoneNumber.value,
+              dob: dob.value,
+              state: stateSelect.value,
+              city: citySelect.value,
+              loanType: loanType.value,
+              paymentId: response.razorpay_payment_id
+            };
+    
+            // Here, you would send formData to your server
+            // This is a placeholder for your backend logic
+            console.log('Form and Payment Data Submitted:', formData);
+            
+            $('form-message').classList.remove('hidden');
+            
+            // Reset the form after successful submission
+            applicationForm.reset();
+            citySelect.innerHTML = '<option value="">शहर चुनें...</option>';
+            citySelect.disabled = true;
+            $('preview').classList.add('hidden');
+            $('file-info').textContent = 'PAN/आधार या सहायक दस्तावेज़ अपलोड करें। फ़ाइल का आकार 5MB से कम होना चाहिए।';
+            setTimeout(()=>{$('form-message').classList.add('hidden');},4000);
+          },
+          prefill: {
+            name: fullName.value || '',
+            contact: phoneNumber.value || ''
+          },
+          theme: {
+            color: '#0f62fe'
+          }
+        };
+        
+        const rzp1 = new Razorpay(options);
+        rzp1.on('payment.failed', function (response){
+          showToast('भुगतान विफल: ' + response.error.description, 'error');
+        });
+        rzp1.open();
+      });
+    
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('show');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      
+      const heroTrack = $('hero-track');
+      const carouselButtons = document.querySelectorAll('#carousel button');
+      let currentIndex = 0;
+      
+      // Disable auto-advance for better user control and accessibility
+      // setInterval(() => { ... }, 3600);
+      
+      carouselButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          heroTrack.style.transform = `translateX(-${index * 100}%)`;
+          carouselButtons[currentIndex].classList.remove('bg-white/80');
+          carouselButtons[currentIndex].classList.add('bg-white/50');
+          carouselButtons[currentIndex].setAttribute('aria-current','false');
+          
+          currentIndex = index;
+          carouselButtons[currentIndex].classList.remove('bg-white/50');
+          carouselButtons[currentIndex].classList.add('bg-white/80');
+          carouselButtons[currentIndex].setAttribute('aria-current','true');
+        });
+      });
+      
+      $('emi-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const principal = parseFloat($('amount').value);
+        const annualRate = parseFloat($('rate').value);
+        const termMonths = parseInt($('months').value);
+        
+        let isValid = true;
+        isValid = validateInput($('amount'), (val) => !isNaN(val) && val >= 1000) && isValid;
+        isValid = validateInput($('rate'), (val) => !isNaN(val) && val >= 0) && isValid;
+        isValid = validateInput($('months'), (val) => !isNaN(val) && val >= 1 && val <= 120) && isValid;
+        
+        if (!isValid) {
+          showToast('कृपया EMI मानों की जांच करें', 'error');
+          return;
+        }
+        
+        const monthlyRate = annualRate / 1200;
+        let emi;
+        if (monthlyRate === 0) {
+          emi = principal / termMonths;
+        } else {
+          const power = Math.pow(1 + monthlyRate, termMonths);
+          emi = principal * monthlyRate * power / (power - 1);
+        }
+        
+        const totalPayment = emi * termMonths;
+        const totalInterest = totalPayment - principal;
+        const effectiveAnnualRate = (Math.pow(1 + annualRate / 100 / 12, 12) - 1) * 100;
+        
+        $('emi-output').textContent = inr.format(emi);
+        $('total-output').textContent = inr.format(totalPayment);
+        $('interest-output').textContent = inr.format(totalInterest);
+        $('apr-output').textContent = effectiveAnnualRate.toFixed(2) + '%';
+        
+        showToast('EMI की गणना की गई');
+      });
+      
+      $('document').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        const fileInfo = $('file-info');
+        const preview = $('preview');
+        
+        if (!file) {
+          preview.classList.add('hidden');
+          fileInfo.textContent = 'PAN/आधार या सहायक दस्तावेज़ अपलोड करें। फ़ाइल का आकार 5MB से कम होना चाहिए।';
+          return;
+        }
+        
+        if (file.size > 5 * 1024 * 1024) { // 5MB limit
+          showToast('फ़ाइल का आकार 5MB से ज़्यादा है', 'error');
+          e.target.value = null;
+          preview.classList.add('hidden');
+          fileInfo.textContent = 'PAN/आधार या सहायक दस्तावेज़ अपलोड करें। फ़ाइल का आकार 5MB से कम होना चाहिए।';
+          return;
+        }
+    
+        fileInfo.textContent = `चुनी गई फ़ाइल: ${file.name}`;
+        if (file.type.startsWith('image/')) {
+          const url = URL.createObjectURL(file);
+          preview.src = url;
+          preview.classList.remove('hidden');
+        } else if (file.type === 'application/pdf') {
+          preview.classList.add('hidden');
+          fileInfo.textContent += ' (पूर्वावलोकन उपलब्ध नहीं है)';
+        } else {
+           preview.classList.add('hidden');
+        }
+      });
+      
+      document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+          const content = header.nextElementSibling;
+          header.classList.toggle('खुला');
+          content.classList.toggle('hidden');
+        });
+      });
+      
+      const marqueeTrack = $('marquee-track');
+      marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+    });
+  </script>
+</body>
+</html>
